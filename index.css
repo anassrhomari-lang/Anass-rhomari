@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-clinical-bg: #0a0b14;
+  --color-clinical-panel: #11131f;
+  --color-clinical-border: rgba(255, 255, 255, 0.05);
+  --color-clinical-teal: #00f5d4;
+  --color-clinical-blue: #00b4d8;
+  --color-clinical-purple: #7b2cbf;
+  --color-clinical-amber: #ff9f1c;
+  --color-clinical-red: #ff3b30;
+}
+
+@layer base {
+  body {
+    @apply bg-clinical-bg text-slate-300 font-sans antialiased selection:bg-clinical-teal/30 selection:text-clinical-teal overflow-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-black tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-clinical-panel/60 backdrop-blur-xl border border-clinical-border rounded-lg shadow-2xl;
+  }
+
+  .hud-button {
+    @apply transition-all duration-300 flex items-center justify-center gap-2 font-display font-black uppercase tracking-widest text-[10px] rounded-md border;
+  }
+
+  .scanline-overlay {
+    @apply fixed inset-0 pointer-events-none z-[9999] opacity-[0.03];
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+  }
+
+  .crt-vignette {
+    @apply fixed inset-0 pointer-events-none z-[9998] shadow-[inset_0_0_100px_rgba(0,0,0,0.5)];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-clinical-teal/30 transition-colors;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; filter: blur(8px); }
+  50% { opacity: 1; filter: blur(12px); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes wave {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+.animate-wave {
+  animation: wave 1s ease-in-out infinite;
+}
+
+.text-glow-teal {
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.5), 0 0 2px rgba(0, 245, 212, 0.8);
+}

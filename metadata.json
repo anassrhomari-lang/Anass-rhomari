@@ -1,0 +1,7 @@
+{
+  "name": "Remix: Remix: Remix: Remix: NurseAcademy",
+  "description": "Une simulation de soins infirmiers haute-fidélité. Gérez les soins critiques, surveillez les constantes et appliquez les protocoles de soins basés sur le référentiel infirmier.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
